@@ -1,0 +1,257 @@
+================================================================================
+                    INTEGRAL QUEST - FLUXO DO JOGO
+================================================================================
+
+LOOP CENTRAL
+--------------------------------------------------------------------------------
+
+  EXPLORAR --> COMBATER --> REFINAR --> BOSS --> NOVA AREA
+      ^                                            |
+      +--------------------------------------------+
+
+O jogador explora o mapa, enfrenta inimigos para coletar materiais, usa esses
+materiais na forja (resolvendo integrais) para melhorar seu equipamento, e
+entao enfrenta o boss da fase resolvendo uma sequencia de integrais.
+
+
+================================================================================
+PROGRESSAO POR FASE
+================================================================================
+
+FASE 1 - EARLY GAME (Integracao Direta)
+--------------------------------------------------------------------------------
+
+  Tela Titulo --> Eldoria (cidade inicial)
+    |
+    |-- Falar com Ferreiro Aldric .............. [quest: Primeiro Passo]
+    |-- Falar com Capitao Lyra ................. (receber missoes)
+    |-- Falar com Prof. Euler .................. (tutorial de tecnicas)
+    |-- Falar com Estalajadeira Mira ........... (curar HP por 20 ouro)
+    |
+    v
+  Floresta Verdejante (portal ao sul de Eldoria)
+    |
+    |-- Matar inimigos: Gosma Verde, Goblin Ladrao, Morcego Sombrio
+    |     Drops: Minerio de Ferro, Erva Magica
+    |
+    |-- Coletar 3 Minerios de Ferro ............ [quest: Forjando o Futuro]
+    |
+    |-- Voltar para Aldric na forja:
+    |     Resolver integral direta para refinar equipamento
+    |     Exemplo: int x^2 dx = x^3/3 + C ..... [quest: A Arte do Refinamento]
+    |
+    |-- Encontrar curvas matematicas no mapa ... [quest: A Area Misteriosa]
+    |     Resolver: int_0^2 x^2 dx = 8/3
+    |
+    |-- BOSS: Guardiao da Floresta ............. [quest: O Guardiao da Floresta]
+    |     3 integrais de integracao direta
+    |     Acertar 2/3 para vencer
+    |     Erro = 30 HP de dano
+    |
+    v
+  RESULTADO: Desbloqueia Floresta Sombria + avanca para fase MID
+
+
+FASE 2 - MID GAME (Substituicao e Integracao por Partes)
+--------------------------------------------------------------------------------
+
+  Floresta Sombria (portal ao sul da Floresta Verdejante)
+    |
+    |-- Matar inimigos: Lobo Sombrio, Fada Corrompida, Golem de Pedra
+    |     Drops: Prata Bruta, Cristal de Mana
+    |
+    |-- Coletar 2 Cristais de Mana ............. [quest: Materiais Raros]
+    |
+    |-- Forja: resolver integrais por substituicao/partes
+    |     Exemplo: int 2x * e^(x^2) dx = e^(x^2) + C  (substituicao)
+    |     Exemplo: int x * e^x dx = (x-1)e^x + C       (por partes)
+    |
+    |-- BOSS: Feiticeiro das Sombras ........... [quest: O Feiticeiro das Sombras]
+    |     3 integrais de substituicao e por partes
+    |     Acertar 2/3 para vencer
+    |     Erro = 40 HP de dano
+    |
+    v
+  RESULTADO: Desbloqueia Dungeon do Arcano + avanca para fase END
+
+
+FASE 3 - END GAME (Fracoes Parciais e Integrais Improprias)
+--------------------------------------------------------------------------------
+
+  Dungeon do Arcano (portal ao sul da Floresta Sombria)
+    |
+    |-- Matar inimigos: Guerreiro Morto-Vivo, Demonio Menor, Espectro Arcano
+    |     Drops: Titanio, Escama de Dragao, Cristal de Mana
+    |
+    |-- Refinar equipamento ate nivel 4 ........ [quest: Preparacao Final]
+    |     Custo: 2 Titanio + 1 Escama de Dragao por refinamento
+    |
+    |-- Forja: resolver fracoes parciais e improprias
+    |     Exemplo: int 1/(x^2-1) dx = (1/2)ln|(x-1)/(x+1)| + C
+    |     Exemplo: int_0^inf e^(-x) dx = 1
+    |
+    |-- BOSS FINAL: Dragao Arcano .............. [quest: O Dragao Arcano]
+    |     3 integrais de fracoes parciais e improprias
+    |     Acertar 2/3 para vencer
+    |     Erro = 50 HP de dano
+    |
+    v
+  RESULTADO: TELA DE VITORIA - Jogo completo!
+
+
+================================================================================
+MECANICA DE COMBATE (inimigos comuns)
+================================================================================
+
+  Pisar no tile do inimigo --> Tela de combate por turnos
+
+  Acoes do jogador:
+    ATACAR .... Dano baseado no ATK do equipamento (com variacao aleatoria)
+    DEFENDER .. Reduz dano do proximo ataque inimigo pela metade
+    FUGIR ..... 50% de chance de sucesso; se falhar, inimigo ataca
+
+  Recompensas por vitoria:
+    - XP (level up a cada [nivel * 100] XP)
+    - Ouro
+    - Chance de drop de material
+
+  Derrota (HP chega a 0):
+    - GAME OVER --> opcao de reiniciar
+
+
+================================================================================
+MECANICA DA FORJA (refinamento de equipamento)
+================================================================================
+
+  Falar com Ferreiro Aldric --> Verifica se tem materiais --> Mostra integral
+
+  Materiais necessarios por fase:
+    EARLY: 2 Minerio de Ferro
+    MID:   2 Prata Bruta
+    END:   2 Titanio + 1 Escama de Dragao
+
+  Tentativas:
+    Acerto ............ Consome materiais + upgrade de equipamento
+    1o erro ........... Mostra dica
+    2o erro em diante . Mostra dica + explicacao completa
+
+  Equipamentos (6 niveis):
+    Lv.0  Adaga Enferrujada   (ATK  5 / DEF  2)
+    Lv.1  Espada de Ferro     (ATK 10 / DEF  4)
+    Lv.2  Espada de Prata     (ATK 18 / DEF  7)
+    Lv.3  Espada de Ouro      (ATK 28 / DEF 12)
+    Lv.4  Espada Runica       (ATK 42 / DEF 18)
+    Lv.5  Lamina do Arcano    (ATK 60 / DEF 28)
+
+
+================================================================================
+MECANICA DE BOSS FIGHT
+================================================================================
+
+  Pisar no tile do boss --> Tela de introducao --> 3 integrais em sequencia
+
+  Acerto: boss perde ~38% do HP
+  Erro:   jogador perde HP (30/40/50 conforme a fase)
+
+  Precisa acertar pelo menos 2 das 3 integrais para vencer.
+
+  Vitoria:
+    - Desbloqueia nova zona
+    - XP bonus (150 / 250 / 500 conforme boss)
+    - 100 ouro
+    - Avanca a fase do jogo
+
+  Derrota:
+    - Se HP > 0: volta para explorar
+    - Se HP = 0: GAME OVER
+
+
+================================================================================
+SISTEMA DE QUESTS (sequencia linear)
+================================================================================
+
+  q_intro ........... Falar com Ferreiro Aldric         (+20 ouro)
+      |
+  q_materials1 ...... Coletar 3 Minerio de Ferro        (+30 ouro)
+      |
+  q_refine1 ......... Refinar equipamento 1 vez         (+50 ouro)
+      |
+  q_boss1 ........... Derrotar Guardiao da Floresta      (+100 ouro)
+      |
+  q_area1 ........... Resolver integral na curva do mapa (+60 ouro)
+      |
+  q_materials2 ...... Coletar 2 Cristais de Mana         (+80 ouro)
+      |
+  q_boss2 ........... Derrotar Feiticeiro das Sombras    (+150 ouro)
+      |
+  q_dungeon_prep .... Equipamento nivel 4                (+200 ouro)
+      |
+  q_boss3 ........... Derrotar Dragao Arcano             (+500 ouro + VITORIA)
+
+  Cada quest se desbloqueia automaticamente ao completar a anterior.
+
+
+================================================================================
+MAPA DO MUNDO
+================================================================================
+
+  +------------------+
+  |     ELDORIA      |  Cidade segura. NPCs, forja, estalagem.
+  |   (sem inimigos) |  Portal sul --> Floresta Verdejante
+  +--------+---------+
+           |
+  +--------v---------+
+  |    FLORESTA       |  Inimigos: Gosma, Goblin, Morcego
+  |   VERDEJANTE     |  Boss: Guardiao da Floresta
+  |                   |  Portal norte --> Eldoria
+  |                   |  Portal sul --> Floresta Sombria (requer boss1)
+  +--------+---------+
+           |
+  +--------v---------+
+  |    FLORESTA       |  Inimigos: Lobo, Fada, Golem
+  |    SOMBRIA        |  Boss: Feiticeiro das Sombras
+  |                   |  Portal norte --> Floresta Verdejante
+  |                   |  Portal sul --> Dungeon (requer boss2)
+  +--------+---------+
+           |
+  +--------v---------+
+  |    DUNGEON        |  Inimigos: Morto-Vivo, Demonio, Espectro
+  |   DO ARCANO       |  Boss Final: Dragao Arcano
+  |                   |  Portal norte --> Floresta Sombria
+  +-------------------+
+
+  O jogador pode voltar a zonas anteriores a qualquer momento para
+  farmar materiais ou curar na estalagem de Eldoria.
+
+
+================================================================================
+CONTROLES
+================================================================================
+
+  WASD / Setas ....... Mover o personagem
+  E / Enter .......... Interagir com NPCs / avancar dialogos
+  ESC ................ Fechar dialogos
+
+
+================================================================================
+CONTEUDO MATEMATICO POR FASE
+================================================================================
+
+  EARLY GAME:
+    - Regra da potencia: int x^n dx = x^(n+1)/(n+1) + C
+    - Integrais de sin(x), cos(x), e^x, 1/x
+    - Integrais definidas simples
+
+  MID GAME:
+    - Substituicao: u = g(x), du = g'(x)dx
+    - Integracao por partes: int u dv = uv - int v du
+    - Identidades trigonometricas (sin^2 x)
+    - Integrais definidas com por partes
+
+  END GAME:
+    - Fracoes parciais: decomposicao de fracoes racionais
+    - Integrais improprias: limites no infinito
+    - Integracao por partes repetida
+    - Integrais definidas avancadas (arctan)
+
+================================================================================

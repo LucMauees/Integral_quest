@@ -1,0 +1,45 @@
+{
+  "phase": "early",
+  "zone": "eldoria",
+  "bossesDefeated": [],
+  "unlockedZones": [
+    "eldoria",
+    "forest1"
+  ],
+  "player": {
+    "name": "Heroi",
+    "hp": 95,
+    "maxHp": 100,
+    "xp": 0,
+    "level": 1,
+    "equipLevel": 0,
+    "gold": 50
+  },
+  "inventory": {
+    "iron_ore": 3,
+    "magic_herb": 0,
+    "silver_ore": 0,
+    "mana_crystal": 0,
+    "titanium": 0,
+    "dragon_scale": 0
+  },
+  "quests": {
+    "active": [
+      "q_intro",
+      "q_materials1"
+    ],
+    "completed": []
+  },
+  "pos": {
+    "x": 5,
+    "y": 7,
+    "zone": "eldoria"
+  },
+  "stats": {
+    "integralsAttempted": 1,
+    "integralsCorrect": 0,
+    "enemiesDefeated": 0,
+    "refinements": 0
+  },
+  "flags": {}
+}

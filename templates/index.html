@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INTEGRAL QUEST // RPG Educativo de Calculo Integral</title>
+
+  <!-- KaTeX para renderizacao de LaTeX matematico -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+        crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"
+          crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- Canvas principal do jogo -->
+  <div id="canvas-wrap">
+    <canvas id="game-canvas" width="800" height="600"></canvas>
+
+    <!-- Title screen overlay -->
+    <div id="title-overlay">
+      <button class="title-btn new-game" onclick="Game.newGame()">NOVO JOGO</button>
+      <button class="title-btn continue" onclick="Game.continueGame()">CONTINUAR</button>
+    </div>
+
+    <!-- Combat overlay -->
+    <div id="combat-overlay" style="display:none; position:absolute; inset:0; z-index:10; flex-direction:column; padding:16px; gap:12px; background:rgba(0,0,0,0.92);"></div>
+
+    <!-- Forge overlay -->
+    <div id="forge-overlay" style="display:none; position:absolute; inset:0; z-index:10; align-items:center; justify-content:center; background:rgba(0,0,0,0.88);"></div>
+
+    <!-- Boss fight overlay -->
+    <div id="boss-overlay" style="display:none; position:absolute; inset:0; z-index:10; align-items:center; justify-content:center; background:rgba(0,0,0,0.93);"></div>
+
+    <!-- Tutorial overlay -->
+    <div id="tutorial-overlay" style="display:none; position:absolute; inset:0; z-index:10; align-items:center; justify-content:center; background:rgba(0,0,0,0.93);"></div>
+
+    <!-- Game Over overlay -->
+    <div id="gameover-overlay" style="display:none; position:absolute; inset:0; z-index:20; flex-direction:column; align-items:center; justify-content:center; gap:20px; background:rgba(0,0,0,0.85);">
+      <button class="title-btn new-game" onclick="Game.newGame()">REINICIAR</button>
+    </div>
+  </div>
+
+  <!-- Painel lateral -->
+  <div id="side-panel">
+    <div id="stats-panel">
+      <div class="panel-title">// INICIALIZANDO...</div>
+    </div>
+    <div id="quests-panel">
+      <div class="panel-title">// CARREGANDO MISSOES...</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Scripts do jogo (ordem importa) -->
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/config.js') }}"></script>
+<script src="{{ url_for('static', filename='js/state.js') }}"></script>
+<script src="{{ url_for('static', filename='js/math_engine.js') }}"></script>
+<script src="{{ url_for('static', filename='js/maps.js') }}"></script>
+<script src="{{ url_for('static', filename='js/quests.js') }}"></script>
+<script src="{{ url_for('static', filename='js/combat.js') }}"></script>
+<script src="{{ url_for('static', filename='js/math_keyboard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/tutorial.js') }}"></script>
+<script src="{{ url_for('static', filename='js/forge.js') }}"></script>
+<script src="{{ url_for('static', filename='js/boss_fight.js') }}"></script>
+<script src="{{ url_for('static', filename='js/renderer.js') }}"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>
